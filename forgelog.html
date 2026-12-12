@@ -280,7 +280,7 @@ textarea.inp{resize:none;line-height:1.65;font-size:11px;color:var(--text2);}
 <div id="toast"></div>
 
 <script>
-const VERSION='1.8';
+const VERSION='1.9';
 /* ============================================================
    SECTION: TARGETS — Edit via Cowork to update goals
    ============================================================ */
@@ -492,7 +492,7 @@ function rMeasure(){
   const md=document.getElementById('mdate');if(!md.value)md.value=tstr();loadMF(md.value);md.onchange=()=>loadMF(md.value);
   rMH();
 }
-function loadMF(date){const d=getMS(date)||{};document.getElementById('mfields').innerHTML=MF.map(f=>'<div class="mf"><div class="ml">'+f.l+'</div><input class="inp" type="number" inputmode="numeric" pattern="[0-9]*" step="0.1" value="'+(d[f.k]||'')+'" placeholder="—" style="flex:1" id="mf-'+f.k+'"/><div style="font-size:11px;color:var(--text3)">"</div></div>').join('');const b=document.getElementById('msvbtn');b.className='svbtn us';b.textContent='Save Measurements';}
+function loadMF(date){const d=getMS(date)||{};document.getElementById('mfields').innerHTML=MF.map(f=>'<div class="mf"><div class="ml">'+f.l+'</div><input class="inp" type="number" inputmode="decimal" pattern="[0-9.]*" step="0.1" value="'+(d[f.k]||'')+'" placeholder="—" style="flex:1" id="mf-'+f.k+'"/><div style="font-size:11px;color:var(--text3)">"</div></div>').join('');const b=document.getElementById('msvbtn');b.className='svbtn us';b.textContent='Save Measurements';}
 function rMH(){const all=allMS(),hc=document.getElementById('mhcard');if(!all.length){hc.style.display='none';return;}hc.style.display='block';document.getElementById('mhist').innerHTML=all.slice(0,5).map(({date,data})=>'<div class="hr" onclick="loadHE(\''+date+'\')"><div class="hrd">'+fmt(date)+'</div><div class="hrv">'+MF.filter(f=>data[f.k]).map(f=>'<div style="font-size:11px;color:var(--text2)">'+f.l+': <strong style="color:var(--text)">'+data[f.k]+'"</strong></div>').join('')+'</div></div>').join('');}
 function loadHE(d){document.getElementById('mdate').value=d;loadMF(d);}
 function logWt(){const v=parseFloat(document.getElementById('winp').value);if(isNaN(v))return;setWT(wtdate,v);rMeasure();toast('Weight logged'+(wtdate!==tstr()?' for '+fmt(wtdate):''));}
